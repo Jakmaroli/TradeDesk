@@ -20,9 +20,10 @@ if not exist "src\main\java\com\tradedesk\db\DBConfig.java" (
 REM 2. (Optional) load the schema once - needs mysql on PATH + your root password
 REM     mysql -u root -p ^< src\main\resources\db\schema.sql
 
-REM 3. Compile
+REM 3. Compile (no 'clean': OneDrive locks target\ during sync, which makes
+REM    'mvn clean' fail. 'compile' alone recompiles changed files and is safe.)
 echo [build] Compiling...
-call mvn -q clean compile
+call mvn -q compile
 if errorlevel 1 ( echo [build] FAILED & exit /b 1 )
 
 REM 4. Start the server in its own window

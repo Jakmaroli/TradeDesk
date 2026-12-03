@@ -7,4 +7,5 @@ target/
 *.csv
 *.ser
 src/main/java/com/tradedesk/db/DBConfig.java
+*.bak
 .DS_Store
