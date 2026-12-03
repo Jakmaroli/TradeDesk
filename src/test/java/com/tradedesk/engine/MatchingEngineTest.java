@@ -127,8 +127,8 @@ class MatchingEngineTest {
     @Test
     @DisplayName("Leaderboard is sorted descending by portfolio value")
     void testLeaderboardOrder() {
-        Portfolio p1 = engine.getOrCreatePortfolio("alice");
-        Portfolio p2 = engine.getOrCreatePortfolio("bob");
+        engine.getOrCreatePortfolio("alice");
+        engine.getOrCreatePortfolio("bob");
         // alice has more cash (no changes)
         // just verify the list is non-empty and sorted
         List<Map.Entry<String, Double>> board = engine.getLeaderboard();

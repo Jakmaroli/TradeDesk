@@ -1,7 +1,6 @@
 package com.tradedesk.network;
 
 import com.tradedesk.engine.TradeObserver;
-import com.tradedesk.model.Order;
 
 import java.io.*;
 import java.net.*;

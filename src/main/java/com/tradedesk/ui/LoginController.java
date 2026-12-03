@@ -113,7 +113,8 @@ public class LoginController {
                     showError(errorLabel, "Invalid username or password.");
                 }
             } catch (RuntimeException ex) {
-                showError(errorLabel, "Database unavailable — try Quick Demo.");
+                ex.printStackTrace();
+                showError(errorLabel, "Database error: " + rootMessage(ex) + " (try Quick Demo)");
             }
         });
 
@@ -132,7 +133,8 @@ public class LoginController {
                     showError(errorLabel, "Username taken, or password too short (min 4).");
                 }
             } catch (RuntimeException ex) {
-                showError(errorLabel, "Database unavailable — try Quick Demo.");
+                ex.printStackTrace();
+                showError(errorLabel, "Database error: " + rootMessage(ex) + " (try Quick Demo)");
             }
         });
 
@@ -152,6 +154,13 @@ public class LoginController {
         stage.setScene(scene);
         stage.setResizable(false);
         stage.show();
+    }
+
+    /** Innermost cause message, so the UI shows the real DB error (e.g. access denied). */
+    private static String rootMessage(Throwable t) {
+        Throwable c = t;
+        while (c.getCause() != null) c = c.getCause();
+        return c.getMessage() == null ? c.getClass().getSimpleName() : c.getMessage();
     }
 
     private void openDashboard(String username, boolean dbBacked) {

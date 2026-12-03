@@ -3,7 +3,6 @@ package com.tradedesk.engine;
 import com.tradedesk.model.*;
 
 import java.util.*;
-import java.util.concurrent.*;
 
 /**
  * Per-ticker order book with buy and sell queues.
