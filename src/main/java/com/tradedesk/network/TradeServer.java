@@ -93,7 +93,9 @@ public class TradeServer implements Runnable {
                 handlerThreads.removeIf(t -> !t.isAlive()); // forget finished threads
 
                 if (registry.size() >= MAX_CLIENTS) {
-                    new PrintWriter(socket.getOutputStream(), true).println("ERROR|Server full");
+                    try (PrintWriter out = new PrintWriter(socket.getOutputStream(), true)) {
+                        out.println("ERROR|Server full");
+                    }
                     socket.close();
                     continue;
                 }
